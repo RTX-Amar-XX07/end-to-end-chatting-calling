@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pulse Chat</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" aria-label="Chats">
+        <header class="sidebar-header">
+          <button class="profile-button" id="profileButton" type="button" title="Edit profile">
+            <span class="avatar" id="selfAvatar">PC</span>
+            <span class="profile-copy">
+              <strong id="selfName">Pulse Chat</strong>
+              <small id="selfAbout">Connecting</small>
+            </span>
+          </button>
+          <span class="connection-pill" id="connectionPill">Offline</span>
+        </header>
+
+        <label class="search-box">
+          <span data-icon="search"></span>
+          <input id="chatSearch" type="search" placeholder="Search chats, people, files">
+        </label>
+
+        <div class="status-strip" id="statusStrip" aria-label="Active people"></div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="Chat views">
+          <button class="is-active" type="button" data-view="chats">Chats</button>
+          <button type="button" data-view="people">People</button>
+          <button type="button" data-view="starred">Starred</button>
+        </div>
+
+        <nav class="chat-list" id="chatList" aria-label="Conversation list"></nav>
+      </aside>
+
+      <main class="chat-stage" aria-label="Conversation">
+        <header class="chat-header">
+          <button class="avatar chat-avatar" id="headerAvatar" type="button" title="Conversation details">L</button>
+          <div class="chat-title-block">
+            <h1 id="chatTitle">Lounge</h1>
+            <p id="chatMeta">Ready</p>
+          </div>
+          <span class="quality-badge" id="qualityBadge">Secure ready</span>
+          <div class="header-actions">
+            <button class="icon-button" id="encryptButton" type="button" title="Room key" aria-label="Room key" data-icon-button="lock"></button>
+            <button class="icon-button" id="audioCallButton" type="button" title="Voice call" aria-label="Voice call" data-icon-button="phone"></button>
+            <button class="icon-button" id="videoCallButton" type="button" title="Video call" aria-label="Video call" data-icon-button="video"></button>
+            <button class="icon-button" id="infoButton" type="button" title="Details" aria-label="Details" data-icon-button="info"></button>
+          </div>
+        </header>
+
+        <section class="message-pane" id="messagePane" aria-live="polite"></section>
+        <div class="typing-line" id="typingLine"></div>
+
+        <footer class="composer-wrap">
+          <div class="reply-preview is-hidden" id="replyPreview"></div>
+          <div class="composer">
+            <button class="icon-button" id="attachButton" type="button" title="Send large file" aria-label="Send large file" data-icon-button="paperclip"></button>
+            <button class="icon-button" id="emojiButton" type="button" title="Quick replies" aria-label="Quick replies" data-icon-button="sparkles"></button>
+            <textarea id="messageInput" rows="1" placeholder="Message"></textarea>
+            <button class="send-button" id="sendButton" type="button" title="Send" aria-label="Send" data-icon-button="send"></button>
+          </div>
+          <input class="hidden-input" id="fileInput" type="file">
+        </footer>
+      </main>
+
+      <aside class="details-panel" id="detailsPanel" aria-label="Conversation details">
+        <header class="details-header">
+          <div>
+            <h2 id="detailTitle">Details</h2>
+            <p id="detailMeta">Conversation tools</p>
+          </div>
+          <button class="icon-button" id="closeDetails" type="button" title="Close details" aria-label="Close details" data-icon-button="x"></button>
+        </header>
+
+        <section class="detail-section">
+          <h3>Security</h3>
+          <div class="security-row">
+            <span id="encryptionState">No room key</span>
+            <button class="text-button" id="detailKeyButton" type="button">Manage</button>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Transfers</h3>
+          <div class="transfer-list" id="transferList"></div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Starred</h3>
+          <div class="mini-list" id="starredList"></div>
+        </section>
+
+        <section class="detail-section">
+          <h3>People</h3>
+          <div class="mini-list" id="activePeople"></div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Smart Replies</h3>
+          <div class="smart-replies" id="smartReplies"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="call-dock is-hidden" id="callDock" aria-label="Call">
+      <div class="remote-tile">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="video-fallback" id="remoteFallback">Waiting</div>
+      </div>
+      <div class="local-tile">
+        <video id="localVideo" autoplay muted playsinline></video>
+      </div>
+      <div class="call-bar">
+        <div>
+          <strong id="callTitle">Call</strong>
+          <span id="callState">Connecting</span>
+        </div>
+        <div class="quality-segment" id="qualitySegment" role="group" aria-label="Quality">
+          <button class="is-active" type="button" data-quality="auto">Auto</button>
+          <button type="button" data-quality="low">Low</button>
+          <button type="button" data-quality="balanced">Balanced</button>
+          <button type="button" data-quality="hd">HD</button>
+        </div>
+        <div class="call-actions">
+          <button class="icon-button" id="muteButton" type="button" title="Mute" aria-label="Mute" data-icon-button="mic"></button>
+          <button class="icon-button" id="cameraButton" type="button" title="Camera" aria-label="Camera" data-icon-button="camera"></button>
+          <button class="icon-button" id="screenButton" type="button" title="Share screen" aria-label="Share screen" data-icon-button="screen"></button>
+          <button class="icon-button danger" id="endCallButton" type="button" title="End call" aria-label="End call" data-icon-button="phone-off"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast-stack" id="toastStack"></div>
+    <div class="modal-root" id="modalRoot"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

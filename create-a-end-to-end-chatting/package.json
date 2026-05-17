@@ -1,0 +1,13 @@
+{
+  "name": "pulse-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local end-to-end chat prototype with WebSocket messaging, WebRTC calls, adaptive quality, and huge peer-to-peer file sharing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
